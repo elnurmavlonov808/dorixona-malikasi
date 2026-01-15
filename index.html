@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedPharm - Professional Dori Sayti</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="main-page">
+        <header>
+            <div class="header-top">
+                <div class="container">
+                    <div class="header-contact">
+                        <span><i class="fas fa-phone"></i> +998 91 333 36 64</span>
+                        <span><i class="fas fa-envelope"></i> info@MedX.uz</span>
+                        <span><i class="fas fa-clock"></i> 24/7 ishlaymiz</span>
+                    </div>
+                    <div class="header-auth">
+                        <button class="btn btn-primary btn-sm" onclick="showLoginModal()">
+                            <i class="fas fa-sign-in-alt"></i> ADMIN kirish
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="main-header">
+                <div class="container">
+                    <div class="logo">
+                        <i class="fas fa-prescription-bottle-alt"></i>
+                        <h1>Med<span>Pharm</span></h1>
+                    </div>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <nav>
+                        <ul>
+                            <li class="active"><a href="index.html"><i class="fas fa-home"></i> Bosh sahifa</a></li>
+                            <li><a href="./html/main.html"><i class="fas fa-capsules"></i> Dori preparatlari</a></li>
+                            <li><a href="#"><i class="fas fa-info-circle"></i> Biz haqimizda</a></li>
+                            <li><a href="#"><i class="fas fa-phone"></i> Aloqa</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="container">
+                <h2>Sog'liq - hayotning eng qadrli boyligi</h2>
+                <p>Professional dorixona saytida barcha turdagi dori preparatlarini toping, qidiring va xarid qiling. Sifat, ishonch va tez yetkazib berish kafolati.</p>
+            </div>
+        </section>
+
+        
+        <main class="container">
+            <h2 class="section-title">Dori Preparatlari Katalogi</h2>
+            
+            <div class="filters">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="categoryFilter">Kategoriya</label>
+                        <select id="categoryFilter">
+                            <option value="">Barchasi</option>
+                            <option value="antibiotik">Antibiotiklar</option>
+                            <option value="ogriq">Og'riq qoldiruvchi</option>
+                            <option value="yurak">Yurak-qon tomir</option>
+                            <option value="vitamin">Vitaminlar</option>
+                            <option value="gormon">Gormonal preparatlar</option>
+                            <option value="antivirus">Antivirus</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="priceFilter">Narx oraligi</label>
+                        <select id="priceFilter">
+                            <option value="">Barchasi</option>
+                            <option value="5000-50000">5000 - 50,000 so'm</option>
+                            <option value="50000-100000">50,000 - 100,000 so'm</option>
+                            <option value="100000-200000">100,000 - 200,000 so'm</option>
+                            <option value="200000+">200,000 so'mdan yuqori</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="availabilityFilter">Mavjudligi</label>
+                        <select id="availabilityFilter">
+                            <option value="">Barchasi</option>
+                            <option value="available">Mavjud</option>
+                            <option value="low">Oxirlab qolmoqda</option>
+                            <option value="out">Qolmagan</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-secondary" onclick="resetFilters()">
+                        <i class="fas fa-redo"></i> Filtrlarni tozalash
+                    </button>
+                    <button class="btn btn-primary" onclick="applyFilters()">
+                        <i class="fas fa-filter"></i> Filtrlash
+                    </button>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsContainer">
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h3>MedPharm</h3>
+                        <p>Professional darajadagi dorixona xizmati. Barcha turdagi dori preparatlari va tibbiy buyumlar.</p>
+                        <div style="margin-top: 20px;">
+                            <a href="#" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+                            <a href="#" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-telegram"></i></a>
+                            <a href="#" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Tez havolalar</h3>
+                        <ul>
+                            <li><a href="#">Bosh sahifa</a></li>
+                            <li><a href="#">Dori preparatlari</a></li>
+                            <li><a href="#">Retseptlar</a></li>
+                            <li><a href="#">Yangiliklar</a></li>
+                            <li><a href="#">Aloqa</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Kategoriyalar</h3>
+                        <ul>
+                            <li><a href="#">Antibiotiklar</a></li>
+                            <li><a href="#">Og'riq qoldiruvchi</a></li>
+                            <li><a href="#">Vitaminlar</a></li>
+                            <li><a href="#">Gormonal preparatlar</a></li>
+                            <li><a href="#">Qon preparatlari</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Aloqa ma'lumotlari</h3>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i>  Karmana tumani eski bozor</li>
+                            <li><i class="fas fa-phone" style="margin-right: 10px;"></i> +998 91 333 36 64</li>
+                            <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> info@MedX.uz</li>
+                            <li><i class="fas fa-clock" style="margin-right: 10px;"></i> 24/7 ishlaymiz</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2020 MedPharm. Barcha huquqlar himoyalangan.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="admin-page" style="display: none;">
+        <div class="admin-container">
+            <div class="admin-sidebar">
+                <div class="admin-logo">
+                    <h2><i class="fas fa-prescription-bottle-alt"></i> MedPharm Admin</h2>
+                </div>
+                <ul class="admin-menu">
+                    <li><a href="#" class="active" onclick="showAdminSection('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="#" onclick="showAdminSection('products')"><i class="fas fa-capsules"></i> Dori preparatlari</a></li>
+                    <li><a href="#" onclick="showAdminSection('categories')"><i class="fas fa-list"></i> Kategoriyalar</a></li>
+                    <li><a href="#" onclick="showAdminSection('orders')"><i class="fas fa-shopping-cart"></i> Buyurtmalar</a></li>
+                    <li><a href="#" onclick="showAdminSection('users')"><i class="fas fa-users"></i> Foydalanuvchilar</a></li>
+                    <li><a href="#" onclick="showAdminSection('settings')"><i class="fas fa-cog"></i> Sozlamalar</a></li>
+                    <li><a href="#" onclick="logoutAdmin()"><i class="fas fa-sign-out-alt"></i> Chiqish</a></li>
+                </ul>
+            </div>
+
+            <div class="admin-content">
+                <div id="dashboard-section">
+                    <div class="admin-header">
+                        <div class="admin-title">
+                            <h1>Dashboard</h1>
+                            <p>Umumiy statistika va tizim holati</p>
+                        </div>
+                        <div class="admin-date">
+                            <span id="current-date"></span>
+                        </div>
+                    </div>
+
+                    <div class="admin-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon primary">
+                                <i class="fas fa-capsules"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-products">0</h3>
+                                <p>Jami dori preparatlari</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon secondary">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-orders">0</h3>
+                                <p>Jami buyurtmalar</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon accent">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-users">0</h3>
+                                <p>Ro'yxatdan o'tgan foydalanuvchilar</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon primary">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-revenue">0</h3>
+                                <p>Jami daromad (sum)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-container">
+                        <h2 style="margin-bottom: 20px;">Oxirgi buyurtmalar</h2>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Mijoz</th>
+                                    <th>Summa</th>
+                                    <th>Holati</th>
+                                    <th>Sana</th>
+                                    <th>Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-orders">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="products-section" style="display: none;">
+                    <div class="admin-header">
+                        <div class="admin-title">
+                            <h1>Dori Preparatlari Boshqaruvi</h1>
+                            <p>Barcha dori preparatlarini qo'shing, tahrirlang yoki o'chiring</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showAddProductModal()">
+                            <i class="fas fa-plus"></i> Yangi dori qo'shish
+                        </button>
+                    </div>
+
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Rasm</th>
+                                    <th>Nomi</th>
+                                    <th>Kategoriya</th>
+                                    <th>Narx</th>
+                                    <th>Mavjudligi</th>
+                                    <th>Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-table">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Admin tizimiga kirish</h2>
+                <button class="close-modal" onclick="closeLoginModal()">&times;</button>
+            </div>
+            <form id="loginForm" onsubmit="loginAdmin(event)">
+                <div class="form-group">
+                    <label for="username">Foydalanuvchi nomi</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Parol</label>
+                    <input type="password" id="password" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-sign-in-alt"></i> Tizimga kirish
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="addProductModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Yangi dori preparati qo'shish</h2>
+                <button class="close-modal" onclick="closeAddProductModal()">&times;</button>
+            </div>
+            <form id="addProductForm" onsubmit="addProduct(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productName">Dori nomi</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productCategory">Kategoriya</label>
+                        <select id="productCategory" required>
+                            <option value="">Tanlang</option>
+                            <option value="antibiotik">Antibiotiklar</option>
+                            <option value="ogriq">Og'riq qoldiruvchi</option>
+                            <option value="yurak">Yurak-qon tomir</option>
+                            <option value="vitamin">Vitaminlar</option>
+                            <option value="gormon">Gormonal preparatlar</option>
+                            <option value="antivirus">Antivirus</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice">Narxi (sum)</label>
+                        <input type="number" id="productPrice" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productQuantity">Miqdori</label>
+                        <input type="number" id="productQuantity" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Tavsif</label>
+                    <textarea id="productDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="productImage">Rasm URL manzili</label>
+                    <input type="text" id="productImage" placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-save"></i> Saqlash
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>
